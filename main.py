@@ -22,6 +22,8 @@ def gd(x,y):
 start = -10
 end = 10
 step = 0.01
+err = 0.0002
+
 
 stop = False
 x_0 = 0
@@ -45,7 +47,7 @@ print(x_0, y_0)
 for i in range(100):
     x_k = f(x_0, y_0)
     y_k = g(x_0, y_0) 
-    if abs(x_k - x_0)/x_k < 0.0005 and abs(y_k - y_0)/y_k < 0.0005:
+    if abs(x_k - x_0)/x_k < err and abs(y_k - y_0)/y_k < err:
         x_0 = x_k
         y_0 = y_k
         print(i)
