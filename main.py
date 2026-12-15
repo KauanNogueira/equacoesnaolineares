@@ -1,4 +1,4 @@
-from sympy import *
+from sympy import Lambda, Derivative, lambdify
 from sympy.abc import x, y
 import numpy as np
 import time
