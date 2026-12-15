@@ -1,36 +1,26 @@
-import numpy as np
-import sympy as sp
-import math
+import matplotlib.pyplot as plt
+from sympy import *
+from sympy.abc import x, y
+import time
 
-def f(x,y):
-    result = x**2 + y**2 - 5
-    return result
+f = Lambda((x,y), x**2 + y**2 - 5)
+g = Lambda((x,y), x**2 - y - 2)
 
-def g(x,y):
-    result = x**2 - y - 2
-    return result
-
-def fd(x,y):
-    result_x = 2*x
-    result_y = 2*y
-    return result_x, result_y
-
-def gd(x,y):
-    result_x = 2*x
-    result_y = -1
-    return result_x, result_y
+f_dx = Lambda((x,y), Derivative(f.args[1], x, evaluate=True))
+f_dy = Lambda((x,y), Derivative(f.args[1], y, evaluate=True))
+g_dx = Lambda((x,y), Derivative(g.args[1], x, evaluate=True))
+g_dy = Lambda((x,y), Derivative(g.args[1], y, evaluate=True))
 
 x_0 = 2
 y_0 = 2
 
-
-for i in range(3):
-    fdx, fdy = fd(x_0,y_0)
-    gdx, gdy = gd(x_0,y_0)
-
-    A = sp.Matrix([[fdx, fdy],[gdx, gdy]])
-    b = sp.Matrix([[-f(x_0, y_0), -g(x_0, y_0)]]).transpose()
-    X_k = A.cramer_solve(b) + sp.Matrix([x_0, y_0])
+start = time.perf_counter()
+for i in range(20):
+    A = Matrix([[f_dx(x_0, y_0), f_dy(x_0, y_0)],[g_dx(x_0, y_0), g_dy(x_0, y_0)]])
+    b = Matrix([[-f(x_0, y_0), -g(x_0, y_0)]]).transpose()
+    X_k = A.cramer_solve(b) + Matrix([x_0, y_0])
     x_0, y_0 = X_k
+    end = time.perf_counter()
+    print(X_k.evalf(), i, f"Time elapsed: {end - start:.4f}")
 
 print(X_k.evalf())
