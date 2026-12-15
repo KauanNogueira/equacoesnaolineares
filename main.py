@@ -20,14 +20,20 @@ g_dy = lambdify(_g_dy.variables, _g_dy.expr, "numpy")
 x_0 = 2
 y_0 = 2
 
+err = 0.00001
+
 start = time.perf_counter()
-for i in range(100):
+while True:
     A = np.array([[f_dx(x_0, y_0), f_dy(x_0, y_0)],[g_dx(x_0, y_0), g_dy(x_0, y_0)]])
     b = np.array([[-f(x_0, y_0), -g(x_0, y_0)]]).T
     X_k = np.linalg.solve(A, b) + np.array([x_0, y_0])
+
+    if abs(X_k[0][0] - x_0)/X_k[0][0] < err and abs(X_k[1][1] - y_0)/X_k[1][1] < err:
+        break
+
     x_0, y_0 = X_k[0][0] , X_k[1][1]
-    end = time.perf_counter()
+
 end = time.perf_counter()
 
-print(f"The matrix is: {X_k}, it took {end - start:.4f} seconds")
+print(f"The answer vector is: {X_k[0].T}, it took {end - start:.4f} seconds")
 
